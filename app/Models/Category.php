@@ -10,6 +10,8 @@ class Category extends Model
 {
     use HasUuids;
 
+    protected $table = 'categories';
+
     protected $fillable = [
         'name',
     ];

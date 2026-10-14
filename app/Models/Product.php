@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 class Product extends Model
 {
     use HasUuids;
-
+    protected $table = 'products';
     protected $fillable = [
         'category_id',
         'name',
@@ -91,9 +91,9 @@ class Product extends Model
     {
         return $this->belongsToMany(
             Option::class,
-            'product_option',
+            'product_options', 
             'product_id',
             'option_id'
-        )->withPivot('created_at');
+        )->using(ProductOption::class)->withPivot('created_at');
     }
 }

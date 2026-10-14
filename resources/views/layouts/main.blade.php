@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Aisybina Seragam Sekolah | Katalog Seragam Sekolah</title>
+    <title>{{ $master->name }}</title>
     <meta name="description" content="Temukan berbagai pilihan seragam sekolah dari Aisybina untuk kebutuhan SD, SMP, SMA, seragam muslim, pramuka, dan olahraga.">
     <meta name="keywords" content="seragam sekolah, seragam SD, seragam SMP, seragam SMA, seragam muslim, seragam pramuka, Aisybina">
     <meta name="robots" content="index, follow">
@@ -18,6 +18,7 @@
     <meta property="og:url" content="https://www.aisybina-export.com/">
     <meta property="og:image" content="https://www.aisybina-export.com/assets/images/og-image.jpg">
     <meta property="og:site_name" content="Aisybina">
+    <meta name="wa-number" content="+62xxxxxx">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -38,9 +39,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset("assets/css/style.css") }}">
-    @stack('script')
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
     <!-- Navbar -->
     @include('layouts.navbar')
@@ -59,6 +59,7 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('assets/js/cart.js') }}"></script>
 
     @stack('scripts')
     

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ProductImage extends Model
 {
     use HasUuids;
-
+    protected $table = 'product_images';
     protected $fillable = [
         'product_id',
         'path',

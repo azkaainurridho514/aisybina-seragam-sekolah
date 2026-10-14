@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class ProductOption extends Model
+class ProductOption extends Pivot
 {
     use HasUuids;
 
-    protected $table = 'product_option';
+    protected $table = 'product_options';
 
+    public $incrementing = false;
     public $timestamps = false;
 
     protected $fillable = [

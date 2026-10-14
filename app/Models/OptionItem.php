@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class OptionItem extends Model
 {
     use HasUuids;
-
+    protected $table = 'option_items';
     protected $fillable = [
         'option_id',
         'name',

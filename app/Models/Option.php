@@ -11,6 +11,8 @@ class Option extends Model
 {
     use HasUuids;
 
+    protected $table = 'options';
+
     protected $fillable = [
         'name',
     ];
@@ -24,9 +26,9 @@ class Option extends Model
     {
         return $this->belongsToMany(
             Product::class,
-            'product_option',
+            'product_options', 
             'option_id',
             'product_id'
-        )->withPivot('created_at');
+        )->using(ProductOption::class)->withPivot('created_at');
     }
 }

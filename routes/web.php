@@ -13,7 +13,7 @@ Route::get('/', [GuestController::class, 'index']);
 Route::get('/detail/{product}', [GuestController::class, 'detail']);
 
 Route::get('/product-data', [ProductController::class, 'data']);
-Route::post('/checkout', [GuestController::class, 'data']);
+Route::view('/checkout', 'checkout');      
 
 Route::middleware(['auth'])->group(function () {
     Route::resource('/category', CategoryController::class);
@@ -23,5 +23,15 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('/option', OptionController::class);
     Route::resource('/option-item', OptionItemController::class);
 });
-
-
+    
+    
+    
+Route::get('/dashboard',function(){
+    return view('admin.index');
+});
+Route::get('/product',function(){
+    return view('admin.product');
+});
+Route::get('/category',function(){
+    return view('admin.category');
+});
