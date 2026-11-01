@@ -1,12 +1,3 @@
-/**
- * data.js
- * Dummy product data for Aisybina Seragam Sekolah.
- *
- * Struktur data ini dibuat agar mudah diganti dengan hasil response API.
- * Setiap produk memiliki array `images` (bukan single `image`) agar siap
- * mendukung image slider/carousel dan gallery pada halaman detail.
- */
-
 const products = [
   {
     id: 1,

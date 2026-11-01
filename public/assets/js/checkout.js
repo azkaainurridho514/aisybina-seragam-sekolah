@@ -1,7 +1,3 @@
-/**
- * checkout.js
- * Tampilkan isi keranjang (localStorage), ubah qty, hapus, lalu kirim ke WhatsApp.
- */
 
 function renderCart() {
   const cart = Cart.get();
@@ -43,7 +39,6 @@ function renderCart() {
   $("#btn-checkout").prop("disabled", false);
 }
 
-// ubah satu item di keranjang lalu render ulang
 function updateItem(el, fn) {
   const key = $(el).closest(".cart-item").data("key");
   const cart = Cart.get();

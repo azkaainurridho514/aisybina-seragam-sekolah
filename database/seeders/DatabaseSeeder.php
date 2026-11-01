@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Master;
 use App\Models\ProductImage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -21,7 +22,8 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'email' => 'aisybinaberkahjaya@gmail.com',
+            'password' => Hash::make('@i5yb!na3xp0r7'),
         ]);
         Master::create([
             "name"=> "Aisybina Seragam Sekolah",
@@ -98,6 +100,7 @@ class DatabaseSeeder extends Seeder
             $category = Category::firstOrCreate(['name' => $categoryName]);
 
             foreach ($products as [$name, $price]) {
+                 $slug  = Str::slug($name);
                 $product = Product::firstOrCreate(
                     ['name' => $name],
                     [
@@ -105,12 +108,12 @@ class DatabaseSeeder extends Seeder
                         'description' => "High-quality {$name}, crafted for international export.",
                         'price'       => $price . '0000',
                         'is_active'   => true,
+                        'slug'        => $slug,
                     ]
                 );
 
-                // 3 sampai 5 foto per produk (jumlahnya tetap untuk produk yang sama)
                 $total = 3 + (crc32($name) % 3);
-                $slug  = Str::slug($name);
+               
 
                 for ($i = 1; $i <= $total; $i++) {
                     ProductImage::firstOrCreate([

@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('product_options', function (Blueprint $table) {
             $table->uuid('id');
             $table->uuid('product_id');
-            $table->uuid('option_id');
+            $table->string('option_title');
+            $table->string('option_value');
             $table->timestamps();
         });
     }

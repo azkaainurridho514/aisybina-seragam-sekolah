@@ -2,18 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ProductImage extends Model
 {
     use HasUuids;
-    protected $table = 'product_images';
-    protected $fillable = [
-        'product_id',
-        'path',
-    ];
+
+    protected $fillable = ['product_id', 'path'];
 
     public function product(): BelongsTo
     {

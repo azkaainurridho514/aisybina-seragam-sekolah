@@ -1,8 +1,3 @@
-/**
- * detail.js
- * Halaman detail: pilih opsi, jumlah, beli via WA, tambah ke keranjang, render produk terkait.
- * Variabel `product` dan `related` dikirim dari Blade (SSR).
- */
 
 $(function () {
   $("#relatedGrid").html(related.map(buildProductCard).join(""));
@@ -20,11 +15,10 @@ $(function () {
 
   $("#btn-wa").on("click", function () {
     const item = buildItem();
-    if (item) Cart.sendWA([item]); // beli langsung, tidak lewat keranjang
+    if (item) Cart.sendWA([item]);
   });
 });
 
-// Kumpulkan produk + opsi terpilih + qty. Return null jika opsi belum lengkap.
 function buildItem() {
   const options = [];
   $(".option-item:checked").each(function () {

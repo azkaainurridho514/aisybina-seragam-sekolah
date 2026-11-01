@@ -5,13 +5,12 @@ const previewState = { images: [], index: 0 };
 $(function () {
   bindPreviewModalEvents();
 
-  if (!$("#productGrid").length) return; // halaman detail hanya butuh kartu & preview
+  if (!$("#productGrid").length) return;
 
   bindControlEvents();
   loadProducts(1);
 });
 
-/* ---------- Fetch ---------- */
 function loadProducts(page) {
   $("#resultCount").text("Memuat produk...");
 
@@ -55,7 +54,6 @@ function bindControlEvents() {
   });
 }
 
-/* ---------- Render ---------- */
 function renderProducts(res) {
   $("#resultCount").text(`${res.total} produk ditemukan`);
 
@@ -83,7 +81,6 @@ function renderPagination(current, last) {
   $p.html(html);
 }
 
-/* ---------- Kartu produk (dipakai juga di detail) ---------- */
 function buildProductCard(product) {
   const images = product.images.length ? product.images : [NO_IMAGE];
   const carouselId = `carousel-product-${product.id}`;
@@ -104,11 +101,11 @@ function buildProductCard(product) {
   const indicators = hasMultiple
     ? `<div class="carousel-indicators">
         ${images
-          .map(
-            (_, idx) =>
-              `<button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${idx}" class="${idx === 0 ? "active" : ""}" aria-label="Gambar ${idx + 1}"></button>`
-          )
-          .join("")}
+      .map(
+        (_, idx) =>
+          `<button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${idx}" class="${idx === 0 ? "active" : ""}" aria-label="Gambar ${idx + 1}"></button>`
+      )
+      .join("")}
       </div>`
     : "";
 
@@ -143,7 +140,6 @@ function buildProductCard(product) {
     </div>`;
 }
 
-/* ---------- Preview gambar fullscreen (tidak berubah) ---------- */
 function openImagePreview(images, startIndex) {
   previewState.images = Array.isArray(images) ? images : [images];
   previewState.index = startIndex || 0;

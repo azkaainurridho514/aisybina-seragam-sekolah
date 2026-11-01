@@ -2,20 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
 class Product extends Model
 {
     use HasUuids;
-    protected $table = 'products';
+
     protected $fillable = [
         'category_id',
         'name',
+        'slug',
         'description',
         'price',
         'is_active',
@@ -24,52 +24,9 @@ class Product extends Model
     protected function casts(): array
     {
         return [
-            'price' => 'decimal:2',
+            'price'     => 'decimal:2',
             'is_active' => 'boolean',
         ];
-    }
-
-    protected static function booted(): void
-    {
-        static::creating(function (Product $product) {
-            $product->slug = static::generateUniqueSlug(
-                $product->name
-            );
-        });
-
-        static::updating(function (Product $product) {
-            if ($product->isDirty('name')) {
-                $product->slug = static::generateUniqueSlug(
-                    $product->name,
-                    $product->id
-                );
-            }
-        });
-    }
-
-    public static function generateUniqueSlug(
-        string $name,
-        ?string $ignoreId = null
-    ): string {
-        $baseSlug = Str::slug($name);
-        $baseSlug = $baseSlug !== '' ? $baseSlug : 'product';
-        $slug = $baseSlug;
-        $counter = 2;
-
-        while (
-            static::query()
-                ->where('slug', $slug)
-                ->when(
-                    $ignoreId,
-                    fn ($query) => $query->where('id', '!=', $ignoreId)
-                )
-                ->exists()
-        ) {
-            $slug = "{$baseSlug}-{$counter}";
-            $counter++;
-        }
-
-        return $slug;
     }
 
     public function getRouteKeyName(): string
@@ -87,13 +44,26 @@ class Product extends Model
         return $this->hasMany(ProductImage::class);
     }
 
-    public function options(): BelongsToMany
+    public function options(): HasMany
     {
-        return $this->belongsToMany(
-            Option::class,
-            'product_options', 
-            'product_id',
-            'option_id'
-        )->using(ProductOption::class)->withPivot('created_at');
+        return $this->hasMany(ProductOption::class);
+    }
+
+    public static function uniqueSlug(string $name, ?string $ignoreId = null): string
+    {
+        $base = Str::slug(mb_substr($name, 0, 140)) ?: 'produk';
+        $slug = $base;
+        $i = 2;
+
+        while (
+            static::query()
+                ->where('slug', $slug)
+                ->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))
+                ->exists()
+        ) {
+            $slug = $base . '-' . $i++;
+        }
+
+        return $slug;
     }
 }
