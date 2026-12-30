@@ -32,6 +32,44 @@
                                     </div>
                                 @endforeach
                             </div>
+
+                            @if (count($images) > 1)
+                                <button class="carousel-control-prev" type="button" data-bs-target="#detailImageCarousel"
+                                    data-bs-slide="prev" aria-label="Sebelumnya">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#detailImageCarousel"
+                                    data-bs-slide="next" aria-label="Berikutnya">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                </button>
+                            @endif
+                        </div>
+                    </div>
+
+                    @if (count($images) > 1)
+                        <div class="detail-thumbs" id="detailThumbs">
+                            @foreach ($images as $img)
+                                <button type="button" class="detail-thumb {{ $loop->first ? 'active' : '' }}"
+                                    data-bs-target="#detailImageCarousel" data-bs-slide-to="{{ $loop->index }}"
+                                    aria-label="Gambar {{ $loop->iteration }}">
+                                    <img src="{{ $img }}" alt="" draggable="false">
+                                </button>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+                {{-- <div class="col-lg-6">
+                    <div class="detail-gallery-main">
+                        <div id="detailImageCarousel" class="carousel slide" data-bs-touch="true">
+                            <div class="carousel-inner">
+                                @foreach ($images as $img)
+                                    <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
+                                        <img src="{{ $img }}"
+                                            alt="{{ $product->name }} foto {{ $loop->iteration }}"
+                                            onclick='openImagePreview(@json($images), {{ $loop->index }})'>
+                                    </div>
+                                @endforeach
+                            </div>
                             @if (count($images) > 1)
                                 <button class="carousel-control-prev" type="button" data-bs-target="#detailImageCarousel"
                                     data-bs-slide="prev">
@@ -52,7 +90,7 @@
                             @endif
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
                 <!-- Info -->
                 <div class="col-lg-6 detail-info">
@@ -127,4 +165,58 @@
     </script>
     <script src="{{ asset('assets/js/app.js') }}"></script>
     <script src="{{ asset('assets/js/detail.js') }}"></script>
+
+    <script>
+        (() => {
+            const carousel = document.getElementById('detailImageCarousel');
+            const list = document.getElementById('detailThumbs');
+            if (!carousel || !list) return;
+
+            const thumbs = list.querySelectorAll('.detail-thumb');
+
+            // tandai foto aktif dan geser ke tengah
+            carousel.addEventListener('slide.bs.carousel', (e) => {
+                thumbs.forEach((t, i) => t.classList.toggle('active', i === e.to));
+                const t = thumbs[e.to];
+                list.scrollTo({
+                    left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2,
+                    behavior: 'smooth'
+                });
+            });
+
+            // geser pakai mouse (di HP sudah otomatis bisa swipe)
+            let down = false,
+                moved = false,
+                startX = 0,
+                startScroll = 0;
+
+            list.addEventListener('mousedown', (e) => {
+                down = true;
+                moved = false;
+                startX = e.pageX;
+                startScroll = list.scrollLeft;
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!down) return;
+                const dx = e.pageX - startX;
+                if (Math.abs(dx) > 5) {
+                    moved = true;
+                    list.classList.add('dragging');
+                }
+                list.scrollLeft = startScroll - dx;
+            });
+            window.addEventListener('mouseup', () => {
+                down = false;
+                list.classList.remove('dragging');
+            });
+            // habis digeser, jangan dianggap klik
+            list.addEventListener('click', (e) => {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+    </script>
 @endpush

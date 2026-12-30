@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
             "description"=> "Aisybina menyediakan seragam sekolah SD, SMP, SMA, seragam muslim, pramuka, dan olahraga dengan bahan nyaman dan jahitan rapi untuk kebutuhan sekolah maupun distributor.",
             "image_header"=> "",
             "about_us"=> "Aisybina adalah penyedia seragam sekolah yang melayani kebutuhan sekolah, orang tua, dan distributor. Kami fokus pada kualitas bahan, kerapian jahitan, dan konsistensi ukuran untuk setiap produk yang kami sediakan.",
-            "whatsapp"=> "083833837744",
+            "whatsapp"=> "082130592516",
             "shopee"=> "xxxxxxxxxxxxxxx",
             "tiktok"=> "xxxxxxxxxxxxxxx",
             "facebook"=> "xxxxxxxxxxxxxxx",
