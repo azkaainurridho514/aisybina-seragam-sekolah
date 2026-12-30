@@ -22,19 +22,20 @@
                 <h5 class="fw-bold mb-3">Hubungi Kami</h5>
 
                 <ul class="list-unstyled contact-list row g-2">
-                @if ($master->whatsapp)
-                    <li class="col-12 col-sm-6">
-                        <a href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener" class="contact-item">
-                            <span class="contact-icon bg-success"><i class="bi bi-whatsapp"></i></span>
-                            <span>
-                                <small class="d-block text-muted">WhatsApp</small>
-                                {{ $master->whatsapp }}
-                            </span>
-                        </a>
-                    </li>
-                @endif
+                    @if ($master->whatsapp)
+                        <li class="col-12 col-sm-6">
+                            <a href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener"
+                                class="contact-item">
+                                <span class="contact-icon bg-success"><i class="bi bi-whatsapp"></i></span>
+                                <span>
+                                    <small class="d-block text-muted">WhatsApp</small>
+                                    {{ $master->whatsapp }}
+                                </span>
+                            </a>
+                        </li>
+                    @endif
 
-                @if ($master->shopee)
+                    {{-- @if ($master->shopee)
                     <li class="col-12 col-sm-6">
                         <a href="{{ $master->shopee }}" target="_blank" rel="noopener" class="contact-item">
                             <span class="contact-icon" style="background:#ee4d2d"><i class="bi bi-bag-heart-fill"></i></span>
@@ -68,27 +69,27 @@
                             </span>
                         </a>
                     </li>
-                @endif
+                @endif --}}
 
-                @if ($master->address)
-                    @php
-                        $mapQuery = trim($master->address) . ', Tegal Gubug Lor, Arjawinangun, Cirebon, West Java, Indonesia';
-                    @endphp
+                    @if ($master->address)
+                        @php
+                            $mapQuery =
+                                trim($master->address) .
+                                ', Tegal Gubug Lor, Arjawinangun, Cirebon, West Java, Indonesia';
+                        @endphp
 
-                    <li class="col-12">
-                        <a
-                         {{-- href="https://www.google.com/maps/search/?api=1&query={{ urlencode($mapQuery) }}"
-                        target="_blank" rel="noopener"  --}}
-                        class="contact-item">
-                            <span class="contact-icon bg-danger"><i class="bi bi-geo-alt-fill"></i></span>
-                            <span>
-                                <small class="d-block text-muted">Alamat</small>
-                                {{ $master->address }}
-                            </span>
-                        </a>
-                    </li>
-                @endif
-            </ul>
+                        <li class="col-12">
+                            <a {{-- href="https://www.google.com/maps/search/?api=1&query={{ urlencode($mapQuery) }}"
+                        target="_blank" rel="noopener"  --}} class="contact-item">
+                                <span class="contact-icon bg-danger"><i class="bi bi-geo-alt-fill"></i></span>
+                                <span>
+                                    <small class="d-block text-muted">Alamat</small>
+                                    {{ $master->address }}
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                </ul>
             </div>
         </div>
         <div class="footer-bottom text-center">

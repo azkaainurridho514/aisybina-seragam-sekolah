@@ -33,9 +33,9 @@ class DatabaseSeeder extends Seeder
             "image_header"=> "",
             "about_us"=> "Aisybina adalah penyedia seragam sekolah yang melayani kebutuhan sekolah, orang tua, dan distributor. Kami fokus pada kualitas bahan, kerapian jahitan, dan konsistensi ukuran untuk setiap produk yang kami sediakan.",
             "whatsapp"=> "082130592516",
-            "shopee"=> "xxxxxxxxxxxxxxx",
-            "tiktok"=> "xxxxxxxxxxxxxxx",
-            "facebook"=> "xxxxxxxxxxxxxxx",
+            // "shopee"=> "xxxxxxxxxxxxxxx",
+            // "tiktok"=> "xxxxxxxxxxxxxxx",
+            // "facebook"=> "xxxxxxxxxxxxxxx",
             "address"=> "Jl. Suropati Raya, Tegal Gubug Lor, Arjawinangun, Cirebon, West Java, Indonesia",
         ]);
 
