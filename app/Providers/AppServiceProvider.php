@@ -13,7 +13,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // $this->app->usePublicPath('/home/aisy8672/public_html/aisybina-seragam-sekolah.my.id/');
+        $this->app->usePublicPath('/home/aisy8672/public_html/aisybina-seragam-sekolah.my.id/');
     }
     public function boot(): void
     {
