@@ -150,7 +150,7 @@ class ProductController extends Controller
 
             $file->move(public_path('products'), $name); 
 
-            $path       = '/home/aisy8672/public_html/products/' . $name;
+            $path       = 'products/' . $name;
             $newPaths[] = $path;
 
             $product->images()->create(['path' => $path]);
