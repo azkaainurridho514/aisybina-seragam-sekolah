@@ -148,9 +148,9 @@ class ProductController extends Controller
         foreach (Arr::wrap($request->file('images', [])) as $file) {
             $name = Str::uuid() . '.' . $file->extension();
 
-            $file->move(public_path('products'), $name); // -> public/products/xxxx.jpg
+            $file->move(public_path('products'), $name); 
 
-            $path       = 'products/' . $name;
+            $path       = '/home/aisy8672/public_html/products/' . $name;
             $newPaths[] = $path;
 
             $product->images()->create(['path' => $path]);

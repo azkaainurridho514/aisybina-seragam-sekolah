@@ -29,5 +29,5 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 });
     
     
-Route::get('/login-admin-aisybina', [AuthController::class, 'index'])->middleware(['guest']);  
+Route::get('/login-admin-aisybina', [AuthController::class, 'index']);  
 Route::post('/login', [AuthController::class, 'login']);  
